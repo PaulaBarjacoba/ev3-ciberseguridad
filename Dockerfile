@@ -3,5 +3,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-# Version vulnerable: servidor de desarrollo y usuario root
-CMD ["flask", "--app", "app", "run", "--host", "0.0.0.0", "--port", "5000"]
+# Usuario sin privilegios
+RUN useradd -m appuser && chown -R appuser /app
+USER appuser
+# Servidor de produccion (un solo worker para que las metricas no se dividan)
+CMD ["gunicorn", "--workers", "1", "--threads", "4", "--bind", "0.0.0.0:5000", "app:app"]
