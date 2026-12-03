@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    groups:
+      python:          # Flask, Werkzeug y Jinja2 suben juntos en un solo PR
+        patterns: ["*"]
+      python-seguridad:  # lo mismo para los PR de seguridad
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
